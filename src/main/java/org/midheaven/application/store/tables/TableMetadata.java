@@ -22,6 +22,7 @@ public interface TableMetadata {
     ColumnMetadata column(String name);
     ColumnMetadata primaryColumn();
     Enumerable<ColumnMetadata> columnsByPrefix(String prefix);
+    Enumerable<IndexMetadata> composedIndexes();
 }
 
 class RowInvocationAdapter implements InvocationHandler {

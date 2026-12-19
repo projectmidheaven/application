@@ -1,6 +1,6 @@
 package org.midheaven.application.store.tables;
 
-public class ValueConstraint implements ColumnConstraint {
+public final class ValueConstraint implements ColumnConstraint {
     
     private final QualifiedColumn column;
     private final ValueMatchOperator operator;

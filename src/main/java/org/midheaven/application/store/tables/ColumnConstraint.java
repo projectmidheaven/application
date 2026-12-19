@@ -1,5 +1,5 @@
 package org.midheaven.application.store.tables;
 
-public interface ColumnConstraint {
+public sealed interface ColumnConstraint permits ListConstraint, SortConstraint, SubConstraint, ValueConstraint {
 
 }

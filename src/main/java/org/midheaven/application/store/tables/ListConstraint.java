@@ -4,10 +4,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class ListConstraint implements ColumnConstraint, Iterable<ColumnConstraint> {
+public final class ListConstraint implements ColumnConstraint, Iterable<ColumnConstraint> {
     
     final List<ColumnConstraint> list = new ArrayList<>();
-    final LogicOperator operator = LogicOperator.AND;
+    final LogicOperator operator;
+    
+    public ListConstraint(LogicOperator operator ){
+        this.operator = operator;
+    }
     
     public ListConstraint simplify() {
         if (list.size() == 1 && list.getFirst() instanceof ListConstraint listConstraint) {
